@@ -1,0 +1,22 @@
+# rootbuddy's rig. This is the break-glass recovery agent: no buddybox, no
+# sandbox — it runs as root, on the human's explicit request.
+[rigs.rootbuddy-rig.riglets]
+buddybox = [
+  "opencode",
+]
+rigup = [
+  "code-search",
+  "coreutils",
+  "git-setup",
+  "lsp-servers",
+]
+self = [
+  "rootbuddy",
+]
+
+[rigs.rootbuddy-rig.config.coreutils]
+commands = "all"
+
+[rigs.rootbuddy-rig.config.agent.identity]
+name = "rootbuddy"
+email = "rootbuddy@sunflake.invalid"
