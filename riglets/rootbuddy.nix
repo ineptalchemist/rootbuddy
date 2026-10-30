@@ -84,7 +84,7 @@ self:
       intent = "playbook";
       disclosure = lib.mkDefault "eager";
       status = "experimental";
-      version = "0.2.0";
+      version = "0.2.1";
       keywords = [
         "rootbuddy"
         "recovery"

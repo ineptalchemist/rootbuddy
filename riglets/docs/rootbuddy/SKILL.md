@@ -22,6 +22,20 @@ root.
   edits in the repository; hand the final rebuild to the human where possible:
   `sudo nixos-rebuild switch --flake <repo>#<host>`.
 
+## Network
+
+- The host runs you behind a default-deny egress filter: only a local
+  domain-allowlisting proxy is reachable. The model provider, GitHub/Nix and
+  npm are allowed; everything else is denied and logged.
+- If a domain is blocked, say so. The human can add it to the root-owned proxy
+  allowlist and restart the proxy. Do not try to bypass the filter, edit the
+  allowlist yourself, or start another proxy.
+- The Nix daemon, the browser and user services are outside the filter. The
+  policy still applies: do not exfiltrate secrets through them.
+- Tools that need the network use `HTTP_PROXY`/`HTTPS_PROXY`; the host sets
+  them. A command that ignores the proxy fails rather than bypasses the filter.
+- This is accident reduction, not a security boundary.
+
 ## Safety
 
 - A pre-session snapper snapshot of `/home` and `/srv` is taken. If you make a
@@ -55,5 +69,5 @@ root.
   command starts there.
 - A dedicated OpenCode state under `~/.local/{share,state,cache}/rootbuddy`.
   Log in inside with `opencode auth login` if the provider is not configured.
-- The network is the host's, unfiltered in this phase. This is containment for
-  a trusted agent, not a boundary against hostile code.
+- The network is filtered by the host; see the Network section. This is
+  containment for a trusted agent, not a boundary against hostile code.

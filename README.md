@@ -9,7 +9,12 @@ the sandboxed buddies cannot reach.
 
 It is **not** an isolation boundary. The safety comes from the rig's policy,
 the host's pre-session snapper snapshots, a read-only shell toolbelt, and
-human-approved `sudo`; the network is unfiltered in this phase.
+human-approved `sudo`. The host also runs the agent behind a default-deny
+network filter: only a local domain-allowlisting proxy is reachable, the proxy
+permits the model provider, GitHub/Nix and npm, and the rest is denied and
+logged. The allowlist is root-owned and edited with sudo. This is accident
+reduction, not a boundary: the Nix daemon, the browser/user services, the model
+provider and human-approved commands are outside it.
 
 The rig pre-allows only read-only tools (`coreutils` read-only commands,
 `bat`, `fd`, `rg`, `tree`, `jq`) plus `nixos-rebuild-ng`. `git`, `btrfs`,
@@ -31,11 +36,14 @@ lives in sunflake.
 
 sunflake runs the entrypoint as `user` with `--standalone`, a dedicated
 `XDG_DATA_HOME`/`XDG_STATE_HOME`/`XDG_CACHE_HOME` under
-`~/.local/{share,state,cache}/rootbuddy`, and the real `HOME` and config. A
-`sudo` wrapper on the agent's PATH runs `/run/wrappers/bin/sudo -k` and then
-`sudo -A` with a zenity password dialog; every privileged command is a human
-input. The host snapshots `/home` and `/srv` before the session and runs the
-agent in a `systemd-run --user --scope` with resource limits.
+`~/.local/{share,state,cache}/rootbuddy`, and the real `HOME` and config. The
+launch is a sudo prompt into a system scope with `IPAddressDeny=any`,
+`IPAddressAllow=127.0.0.1/32` and resource limits; only a user-level
+domain-allowlisting proxy on loopback is reachable. The proxy allowlist is
+`/etc/rootbuddy/proxy.allow`, root-owned and edited with sudo. A second `sudo`
+wrapper on the agent's PATH runs `/run/wrappers/bin/sudo -k` and then `sudo -A`
+with a zenity password dialog; every privileged command is a human input. The
+host snapshots `/home` and `/srv` before the session.
 
 `git push`, `git pull`, `git reset`, `git commit --amend`, `git clean`,
 `git rm`, `git restore` and `git stash drop` are denied. Commits are local; the
