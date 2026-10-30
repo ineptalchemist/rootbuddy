@@ -18,6 +18,10 @@ available, but an unlisted command is a harness approval. `git
 push`/`pull`/`reset`/`commit --amend`/`clean`/`rm`/`restore`/`checkout --`/
 `stash drop` and destructive `btrfs` subcommands are hard denies.
 
+The read-only toolbelt reduces accidental destructive commands; it is not a
+file boundary, because shell redirection can still write with a pre-allowed
+command. The pre-session snapshot is the recovery control.
+
 Consumed by sunflake as a flake input; exports
 `rigs.<system>.rootbuddy-rig`. The host side — the `rootbuddy` command, the
 zenity sudo askpass, the resource-limited systemd scope and the snapshots —

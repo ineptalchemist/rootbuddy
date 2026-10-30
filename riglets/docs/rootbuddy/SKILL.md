@@ -41,6 +41,10 @@ root.
   `hyprctl`, `curl`, `ps` and the rest of the system PATH still work, but a
   command outside the allowlist asks the human. Use the edit tools for file
   changes; expect a prompt for the rest.
+- The read-only toolbelt is a speed bump, not a file boundary: shell
+  redirection can still write with a pre-allowed command. The pre-session
+  snapshot is the recovery control; keep changes minimal and tell the human
+  what you changed.
 
 ## What is here
 
