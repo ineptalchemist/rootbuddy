@@ -1,5 +1,5 @@
 {
-  description = "rootbuddy -- the break-glass recovery rig for the sunflake agent system";
+  description = "rootbuddy -- the user-space break-glass recovery rig for the sunflake agent system";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
@@ -17,10 +17,17 @@
   outputs =
     inputs:
     let
+      system = "x86_64-linux";
       rig = inputs.rigup {
         inherit inputs;
         projectUri = "ineptalchemist/rootbuddy";
       };
     in
-    rig;
+    rig
+    // {
+      # Build the manifest and entrypoint as a check. This is what catches a
+      # duplicate tool (the fd conflict this repo had) before a host consumes
+      # the rig.
+      checks.${system}.default = rig.rigs.${system}.rootbuddy-rig.entrypoint;
+    };
 }

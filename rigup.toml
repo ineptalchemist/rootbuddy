@@ -1,21 +1,22 @@
-# rootbuddy's rig. This is the break-glass recovery agent: no buddybox, no
-# sandbox — it runs as root, on the human's explicit request.
+# rootbuddy's rig. This is the user-space break-glass recovery agent: no
+# buddybox, no sandbox. It runs as the human `user`, on the human's explicit
+# request, with human-approved sudo.
 [rigs.rootbuddy-rig.riglets]
 buddybox = [
   "opencode",
 ]
 rigup = [
-  "code-search",
+  "agent-identity",
   "coreutils",
-  "git-setup",
   "lsp-servers",
 ]
 self = [
   "rootbuddy",
 ]
 
-[rigs.rootbuddy-rig.config.coreutils]
-commands = "all"
+# Coreutils is a curated read-only set defined in the rootbuddy riglet. git,
+# btrfs, systemctl, hyprctl, curl, ps and the rest of the system PATH are still
+# available, but commands outside the rig's allowlist are harness approvals.
 
 [rigs.rootbuddy-rig.config.agent.identity]
 name = "rootbuddy"
