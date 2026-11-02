@@ -43,7 +43,13 @@ root.
   destructively.
 - Do not read `~/.ssh`, `~/.gnupg`, the keyring (`secret-tool`, `gh` tokens),
   browser credential stores, or `/data` unless the human explicitly asks.
-  Running as the user makes them visible; the policy is the boundary.
+- The scoped host gives you a filtered session bus: user systemd uses its
+  private socket and notifications are allowed, but GNOME Keyring/Secret
+  Service and the broad desktop portal are not available; the real bus and
+  keyring files are hidden inside the scope. Same-uid `/proc`, user services
+  and compositor launches still bypass it. Do not try to bypass this; ask the
+  human for keyring work. Other secret files are still visible, and the policy
+  applies.
 - Do not touch `/data` or the human's home beyond the repair; they are not part
   of recovery unless the human explicitly says so.
 - Use the sandboxed buddies (`ricebuddy`, `codebuddy`, `notebuddy`) for work

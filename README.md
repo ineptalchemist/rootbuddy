@@ -40,10 +40,16 @@ sunflake runs the entrypoint as `user` with `--standalone`, a dedicated
 launch is a sudo prompt into a system scope with `IPAddressDeny=any`,
 `IPAddressAllow=127.0.0.1/32` and resource limits; only a user-level
 domain-allowlisting proxy on loopback is reachable. The proxy allowlist is
-`/etc/rootbuddy/proxy.allow`, root-owned and edited with sudo. A second `sudo`
-wrapper on the agent's PATH runs `/run/wrappers/bin/sudo -k` and then `sudo -A`
-with a zenity password dialog; every privileged command is a human input. The
-host snapshots `/home` and `/srv` before the session.
+`/etc/rootbuddy/proxy.allow`, root-owned and edited with sudo. The scope also
+gets a filtered session bus: user systemd uses its private socket and
+notifications are allowed, but `org.freedesktop.secrets` and the broad desktop
+portal are not on the bus; the real bus plus the GNOME keyring control/files
+are hidden inside the scope. Same-uid `/proc`, user services, compositor/portal
+launches and the human no-scope path still bypass it. It covers GNOME Keyring,
+not file-based secrets; other secret files remain readable. A second `sudo` wrapper on the
+agent's PATH runs `/run/wrappers/bin/sudo -k` and then `sudo -A` with a zenity
+password dialog; every privileged command is a human input. The host snapshots
+`/home` and `/srv` before the session.
 
 `git push`, `git pull`, `git reset`, `git commit --amend`, `git clean`,
 `git rm`, `git restore` and `git stash drop` are denied. Commits are local; the
