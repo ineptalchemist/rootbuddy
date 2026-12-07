@@ -12,6 +12,7 @@ rigup = [
 ]
 self = [
   "rootbuddy",
+  "bonsai-mcp",
 ]
 
 # Coreutils is a curated read-only set defined in the rootbuddy riglet. git,
